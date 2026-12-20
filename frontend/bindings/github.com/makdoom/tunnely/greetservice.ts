@@ -8,7 +8,3 @@ import { Call as $Call, CancellablePromise as $CancellablePromise } from "@wails
 export function Greet(name: string): $CancellablePromise<string> {
     return $Call.ByID(1411160069, name);
 }
-
-export function GreetMany(names: string[] | null): $CancellablePromise<string[] | null> {
-    return $Call.ByID(1896900098, names);
-}
