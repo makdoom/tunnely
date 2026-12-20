@@ -1,0 +1,21 @@
+# Build & tool caches
+.task
+.wails
+bin
+frontend/dist
+frontend/node_modules
+
+# OS & editor files
+.DS_Store
+.vscode/
+.idea/
+
+# Environment & logs
+.env
+.env.*
+*.log
+
+# Mobile build artifacts
+build/android/.gradle/
+build/android/app/build/
+build/ios/DerivedData/
