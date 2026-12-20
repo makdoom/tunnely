@@ -15,9 +15,6 @@ func main() {
 
 	app := application.New(application.Options{
 		Name: "Tunnely", Description: "Your servers, One workplace",
-		Services: []application.Service{
-			application.NewService(&GreetService{}),
-		},
 		Assets: application.AssetOptions{
 			Handler: application.AssetFileServerFS(assets),
 		},
