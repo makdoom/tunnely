@@ -12,6 +12,7 @@ import (
 
 	"github.com/makdoom/tunnely/internal/security"
 	"github.com/makdoom/tunnely/internal/server"
+	"github.com/makdoom/tunnely/internal/sshconfig"
 	"github.com/makdoom/tunnely/internal/storage"
 	"github.com/wailsapp/wails/v3/pkg/application"
 )
@@ -67,6 +68,7 @@ func run() error {
 	}
 
 	serverService := server.NewService(server.NewRepository(store.DB()), secrets)
+	sshConfigService := sshconfig.NewService(serverService, "")
 
 	app := application.New(application.Options{
 		Name: "Tunnely", Description: "Your servers, One workplace",
@@ -75,6 +77,7 @@ func run() error {
 		},
 		Services: []application.Service{
 			application.NewService(serverService),
+			application.NewService(sshConfigService),
 		},
 		Mac: application.MacOptions{
 			ApplicationShouldTerminateAfterLastWindowClosed: true,
