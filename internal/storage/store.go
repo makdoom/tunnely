@@ -10,6 +10,7 @@ import (
 	"path/filepath"
 	"slices"
 	"strings"
+	"sync"
 
 	_ "modernc.org/sqlite"
 )
@@ -19,7 +20,9 @@ var migrationsFS embed.FS
 
 // Store manages the local SQLite database and schema migrations.
 type Store struct {
-	db *sql.DB
+	db        *sql.DB
+	closeOnce sync.Once
+	closeErr  error
 }
 
 func Open(path string) (*Store, error) {
@@ -72,12 +75,19 @@ func (s *Store) DB() *sql.DB {
 	return s.db
 }
 
-// Close closes the underlying SQLite database.
+// Close checkpoints the WAL and closes the underlying SQLite database.
+// It is safe to call multiple times.
 func (s *Store) Close() error {
-	if s.db == nil {
+	if s == nil || s.db == nil {
 		return nil
 	}
-	return s.db.Close()
+	s.closeOnce.Do(func() {
+		if _, err := s.db.Exec("PRAGMA wal_checkpoint(TRUNCATE);"); err != nil {
+			log.Printf("storage: wal checkpoint on close: %v", err)
+		}
+		s.closeErr = s.db.Close()
+	})
+	return s.closeErr
 }
 
 // Migrate applies any unapplied embedded SQL migrations in lexical order.
