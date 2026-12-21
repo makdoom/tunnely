@@ -6,6 +6,7 @@ require (
 	github.com/99designs/keyring v1.2.2
 	github.com/google/uuid v1.6.0
 	github.com/wailsapp/wails/v3 v3.1.0
+	golang.org/x/crypto v0.57.0
 )
 
 require (
