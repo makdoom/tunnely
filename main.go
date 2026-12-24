@@ -98,8 +98,8 @@ func run() error {
 
 	app.Window.NewWithOptions(application.WebviewWindowOptions{
 		Title:  "Tunnely",
-		Width:  1000,
-		Height: 618,
+		Width:  1200,
+		Height: 760,
 		Mac: application.MacWindow{
 			InvisibleTitleBarHeight: 44,
 			Backdrop:                application.MacBackdropTranslucent,

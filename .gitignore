@@ -19,3 +19,5 @@ frontend/node_modules
 build/android/.gradle/
 build/android/app/build/
 build/ios/DerivedData/
+
+DESIGN.md

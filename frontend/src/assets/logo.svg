@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none" role="img" aria-label="Tunnely Hex-Node SSH Prompt logo">
+  <defs>
+    <linearGradient id="hex-bg" x1="36" y1="24" x2="220" y2="232" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E2730"/>
+      <stop offset="100%" stop-color="#0A0E14"/>
+    </linearGradient>
+    <linearGradient id="hex-rim" x1="36" y1="24" x2="220" y2="232" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6EF2BC"/>
+      <stop offset="50%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#065F46"/>
+    </linearGradient>
+    <linearGradient id="hex-prompt" x1="76" y1="92" x2="180" y2="164" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#86F7CA"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded Hexagon Server Node -->
+  <path
+    d="M116 28.9C123.4 24.6 132.6 24.6 140 28.9L206.5 67.3C213.9 71.6 218.5 79.5 218.5 88.1V164.9C218.5 173.5 213.9 181.4 206.5 185.7L140 224.1C132.6 228.4 123.4 228.4 116 224.1L49.5 185.7C42.1 181.4 37.5 173.5 37.5 164.9V88.1C37.5 79.5 42.1 71.6 49.5 67.3L116 28.9Z"
+    fill="url(#hex-bg)"
+    stroke="url(#hex-rim)"
+    stroke-width="8"
+  />
+
+  <!-- Crisp Terminal Prompt ( >_ ) -->
+  <path
+    d="M78 100L114 128L78 156"
+    stroke="url(#hex-prompt)"
+    stroke-width="14"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M126 156H174"
+    stroke="#6EF2BC"
+    stroke-width="14"
+    stroke-linecap="round"
+  />
+</svg>
